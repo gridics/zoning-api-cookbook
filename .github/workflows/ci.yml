@@ -2,6 +2,7 @@ name: Cookbook CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -53,16 +54,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python3 tests/validate_repository.py
       - run: python3 tests/validate_public_distribution.py
-      - name: Scan public tree with Gitleaks
-        run: >-
-          docker run --rm -v "$PWD:/repo"
-          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb
-          detect --source=/repo --no-git --redact --exit-code=1
+      - name: Scan public tree and commit history with Gitleaks
+        env:
+          GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb
+        run: |
+          set -euo pipefail
+          # Scan the checked-out tree, including documentation-only changes.
+          docker run --rm --network none -v "$PWD:/repo:ro" "$GITLEAKS_IMAGE" \
+            dir /repo --redact --exit-code=1
+          # Full history includes every commit introduced by a PR or push,
+          # even when a later commit removes a secret from the checked-out tree.
+          docker run --rm --network none -v "$PWD:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo "$GITLEAKS_IMAGE" \
+            git /repo --log-opts="--all --full-history -m" --redact --exit-code=1
 
   repository-contract:
     needs: classify
