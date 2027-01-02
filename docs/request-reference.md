@@ -34,7 +34,13 @@ The parcel detail endpoint also accepts repeated `collection_filter` JSON query 
 : "${GRIDICS_COLLECTION_FILTER_JSON:?Provide a reviewed collection_filter JSON object}"
 jq -e 'type == "object" and has("collection") and (.scope == "records" or .scope == "attributes") and has("where")' \
   <<< "$GRIDICS_COLLECTION_FILTER_JSON" >/dev/null
-curl --fail-with-body --get   "${GRIDICS_API_BASE_URL:-https://api.gridics.com}/v2/parcels/${GRIDICS_PARCEL_ID}"   --header "x-api-key: ${GRIDICS_API_KEY}"   --data-urlencode "place_id=${GRIDICS_PLACE_ID}"   --data-urlencode 'include=uses'   --data-urlencode 'response_profile=expanded'   --data-urlencode "collection_filter=${GRIDICS_COLLECTION_FILTER_JSON}"
+curl --fail-with-body --get \
+  "${GRIDICS_API_BASE_URL:-https://api.gridics.com}/v2/parcels/${GRIDICS_PARCEL_ID}" \
+  --header "x-api-key: ${GRIDICS_API_KEY}" \
+  --data-urlencode "place_id=${GRIDICS_PLACE_ID}" \
+  --data-urlencode 'include=uses' \
+  --data-urlencode 'response_profile=expanded' \
+  --data-urlencode "collection_filter=${GRIDICS_COLLECTION_FILTER_JSON}"
 ```
 
 Match the chosen include group to the collection being filtered, use one `--data-urlencode` per filter, and retain errors instead of retrying an unsupported predicate unfiltered. For abutting parcel details, [recipe 21](../recipes/21-abutting-parcels/) reserves up to 100 result rows and exposes neighbor-specific facts. It does not determine subject-parcel transition requirements from directions.
