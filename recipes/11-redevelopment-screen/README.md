@@ -49,11 +49,11 @@ python3 main.py
 cd recipes/11-redevelopment-screen/nodejs
 node main.mjs
 ```
-### TypeScript 5 / Node.js 20+
+### TypeScript 7 / Node.js 22+
 
 ```bash
 cd recipes/11-redevelopment-screen/typescript
-npm --prefix ../../.. install
+npm --prefix ../../.. ci
 npm --prefix ../../.. run build
 node ../../../dist/recipes/11-redevelopment-screen/typescript/main.js
 ```

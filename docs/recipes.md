@@ -22,6 +22,8 @@
 | 18 | [Location Search](../recipes/18-location-search/) | Beginner / preview | Suggest/retrieve/forward; no required county ID; live verification pending |
 | 19 | [Address to zoning](../recipes/19-address-to-zoning/) | Beginner | One-request zoning lookup; fixture-tested, live verification pending |
 | 20 | [Parcel zoning](../recipes/20-parcel-zoning/) | Beginner | Typed zoning for a known parcel; fixture-tested, live verification pending |
+| 21 | [Abutting parcels](../recipes/21-abutting-parcels/) | Intermediate | Neighbor zoning and centroid directions; one bounded request |
+| 22 | [Expanded parcel detail](../recipes/22-expanded-parcel-detail/) | Intermediate | Resource groups, explicit units, uses, standards, setbacks and development capacity |
 
 Every row has seven runnable language entry points. Runtime-specific CI plus `tests/validate_repository.py` enforce completeness.
 
@@ -33,7 +35,8 @@ Every row has seven runnable language entry points. Runtime-specific CI plus `te
 - **One-off address/APN resolution:** 18 forward; inspect ambiguous or empty results.
 - **Known parcel:** 03 lookup with an entitled county; 20 reads zoning for its returned identity. Recipe 04 retains the older query contract.
 - **Common parcel filters:** 05 simple search. Use 08 only for typed filters marked available by field discovery.
-- **Development/redevelopment:** 08 → 09 → 11
+- **Development/redevelopment:** 08 → 09 → 11; 22 for detailed parcel projections.
+- **Abutting parcels:** 21; do not infer boundary relationships from centroid directions.
 - **Site selection:** 08 → 09 → 12
 - **Portfolio enrichment:** 10
 - **Brokerage/due diligence:** 13 → 14 → 15

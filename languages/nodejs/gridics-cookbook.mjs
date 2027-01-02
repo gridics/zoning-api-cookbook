@@ -43,7 +43,9 @@ function errorMessage(status, payload) {
 
 async function request(baseUrl, apiKey, step, dryRun) {
   const url = new URL(step.path, `${baseUrl.replace(/\/$/, '')}/`);
-  for (const [key, value] of Object.entries(step.query ?? {})) url.searchParams.set(key, String(value));
+  for (const [key, value] of Object.entries(step.query ?? {})) {
+    for (const item of Array.isArray(value) ? value : [value]) url.searchParams.append(key, String(item));
+  }
   const summary = { method: step.method, url: url.toString(), headers: { 'x-api-key': '[REDACTED]' }, ...(step.body ? { body: step.body } : {}) };
   if (dryRun) return { name: step.name, status: 'dry_run', request: summary };
   let last;

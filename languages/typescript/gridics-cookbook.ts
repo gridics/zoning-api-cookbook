@@ -5,7 +5,7 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
-type Step = { max_attempts?: number; name: string; method: string; path: string; query?: Record<string, string>; body?: Json; optional?: boolean };
+type Step = { max_attempts?: number; name: string; method: string; path: string; query?: Record<string, string | string[]>; body?: Json; optional?: boolean };
 type Recipe = { id: string; title: string; steps: Step[] };
 type Manifest = { api: { default_base_url: string }; defaults: Record<string, string>; recipes: Recipe[] };
 type Result = { request_sent?: boolean; session_token?: string | null; name: string; status: string; http_status?: number | null; request_id?: string | null; data?: Json; error?: string; request?: Json };
@@ -53,7 +53,9 @@ function errorMessage(status: number, payload: Json): string {
 
 async function call(baseUrl: string, apiKey: string, step: Step, dryRun: boolean): Promise<Result> {
   const url = new URL(step.path, `${baseUrl.replace(/\/$/, "")}/`);
-  for (const [key, value] of Object.entries(step.query ?? {})) url.searchParams.set(key, value);
+  for (const [key, value] of Object.entries(step.query ?? {})) {
+    for (const item of Array.isArray(value) ? value : [value]) url.searchParams.append(key, item);
+  }
   if (dryRun) return { name: step.name, status: "dry_run", request: { method: step.method, url: url.toString(), headers: { "x-api-key": "[REDACTED]" }, ...(step.body ? { body: step.body } : {}) } };
   let last: Result = { name: step.name, status: "error", error: "request did not run" };
   for (let attempt = 1; attempt <= (step.max_attempts ?? 3); attempt += 1) {

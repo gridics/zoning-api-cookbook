@@ -19,7 +19,7 @@ Use synthetic fixtures unless a real public example has been explicitly approved
 1. Update `recipes/manifest.json` first. Use only documented public V2 routes and canonical public fields.
 2. Update the task README and every native entry point. Regenerate mechanical wrappers with `python3 tools/scaffold_cookbook.py`; never hand-edit a generated wrapper without updating the generator.
 3. Add or update synthetic fixture behavior.
-4. Run `python3 tests/validate_public_distribution.py`, `python3 tests/validate_repository.py`, and `python3 tests/validate_contract.py`.
+4. Run `python3 tests/validate_public_distribution.py`, `python3 tests/validate_repository.py`, and `python3 tests/validate_contract.py --check-live`. Install public test dependencies with `python3 -m pip install -r tests/requirements.txt`, then run `python3 -m unittest discover -s tests -p 'test_*.py'`.
 5. Run fixture/parity tests for every affected runtime.
 6. Report fixture and live production verification separately. A mocked or fixture success is not live evidence.
 

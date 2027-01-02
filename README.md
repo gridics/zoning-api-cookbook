@@ -39,7 +39,8 @@ when you are ready to use entitled live data.
 | Get zoning for an address or APN | [Address to zoning](recipes/19-address-to-zoning/) |
 | Resolve one free-form address or APN | [Location Search forward](recipes/18-location-search/) |
 | Add interactive autocomplete | [Location Search suggest → retrieve](recipes/18-location-search/) |
-| Inspect abutting parcel zoning and centroid directions | [Abutting parcels example](examples/abutting-parcels/) |
+| Inspect abutting parcel zoning and centroid directions | [Recipe 21](recipes/21-abutting-parcels/) or [focused Python example](examples/abutting-parcels/) |
+| Read expanded parcel details, uses, setbacks and capacity in chosen units | [Recipe 22](recipes/22-expanded-parcel-detail/) |
 | Look up an exact known parcel | [Property lookup](recipes/03-property-lookup/) → [Parcel zoning](recipes/20-parcel-zoning/) |
 | Search parcels with common filters | [Simple search](recipes/05-simple-search/) |
 | Search with verified typed filters | [Field discovery](recipes/08-advanced-search/) → [Advanced search](recipes/08-advanced-search/) |
@@ -127,7 +128,7 @@ See the [Zoning API guide](docs/guides/zoning-api.md), [development capacity gui
 | Stage | Recipes | What you learn |
 |---|---|---|
 | First request | [01](recipes/01-hello-world/), [02](recipes/02-discover-counties/) | Verify a key, understand coverage vs entitlement, and select canonical Market/Place IDs. |
-| Property + zoning | [03](recipes/03-property-lookup/), [04](recipes/04-zoning-query/), [18](recipes/18-location-search/) | Resolve a property and retrieve parcel-specific zoning. |
+| Property + zoning | [03](recipes/03-property-lookup/), [04](recipes/04-zoning-query/), [18](recipes/18-location-search/), [19–22](docs/recipes.md) | Resolve property, read zoning, expanded parcel details and abutting parcels. |
 | Search | [05](recipes/05-simple-search/)–[09](recipes/09-polygon-search/) | Search, paginate, handle errors, discover fields, and search polygons. |
 | Business workflows | [10](recipes/10-portfolio-enrichment/)–[15](recipes/15-due-diligence/), [17](recipes/17-appraiser-zoning-lookup/) | Portfolio, redevelopment, site selection, factsheets, change detection, due diligence, and appraisal. |
 | AI integrations | [16](recipes/16-mcp-tools/) | Build a bounded MCP-compatible tool surface over Gridics data. |
@@ -167,7 +168,7 @@ These guides are intentionally useful standalone entry points for developers eva
 |---|---|
 | Python | 3.11+ |
 | Node.js JavaScript | 20+ |
-| TypeScript | TypeScript 5 / Node.js 20+ |
+| TypeScript | TypeScript 7 / Node.js 22+ |
 | PHP | 8.2+ |
 | C#/.NET | .NET 8+ |
 | Java | 21+ |

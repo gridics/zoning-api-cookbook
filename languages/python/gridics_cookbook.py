@@ -79,7 +79,7 @@ def _error_message(status: int, payload: Any) -> str:
 
 
 def _request(base_url: str, api_key: str, step: dict[str, Any], dry_run: bool) -> dict[str, Any]:
-    query = urllib.parse.urlencode(step.get("query", {}))
+    query = urllib.parse.urlencode(step.get("query", {}), doseq=True)
     url = base_url.rstrip("/") + step["path"] + (f"?{query}" if query else "")
     request_summary = {"method": step["method"], "url": url, "headers": {"x-api-key": "[REDACTED]"}}
     if "body" in step:
