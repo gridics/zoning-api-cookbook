@@ -41,11 +41,11 @@ python3 main.py
 cd recipes/06-paginate-export/nodejs
 node main.mjs
 ```
-### TypeScript 5 / Node.js 20+
+### TypeScript 7 / Node.js 22+
 
 ```bash
 cd recipes/06-paginate-export/typescript
-npm --prefix ../../.. install
+npm --prefix ../../.. ci
 npm --prefix ../../.. run build
 node ../../../dist/recipes/06-paginate-export/typescript/main.js
 ```

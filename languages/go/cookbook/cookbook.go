@@ -18,13 +18,13 @@ import (
 )
 
 type step struct {
-	MaxAttempts int               `json:"max_attempts"`
-	Name        string            `json:"name"`
-	Method      string            `json:"method"`
-	Path        string            `json:"path"`
-	Query       map[string]string `json:"query"`
-	Body        any               `json:"body"`
-	Optional    bool              `json:"optional"`
+	MaxAttempts int            `json:"max_attempts"`
+	Name        string         `json:"name"`
+	Method      string         `json:"method"`
+	Path        string         `json:"path"`
+	Query       map[string]any `json:"query"`
+	Body        any            `json:"body"`
+	Optional    bool           `json:"optional"`
 }
 type recipe struct {
 	ID    string `json:"id"`
@@ -131,7 +131,14 @@ func call(baseURL, apiKey string, item step, dry bool) map[string]any {
 	target, _ := url.Parse(strings.TrimRight(baseURL, "/") + item.Path)
 	query := target.Query()
 	for key, value := range item.Query {
-		query.Set(key, value)
+		switch values := value.(type) {
+		case []any:
+			for _, entry := range values {
+				query.Add(key, fmt.Sprint(entry))
+			}
+		default:
+			query.Add(key, fmt.Sprint(value))
+		}
 	}
 	target.RawQuery = query.Encode()
 	if dry {
@@ -189,7 +196,7 @@ func locationStep(item step, results []any, vars map[string]string, session stri
 	if mode == "forward" && item.Name != "suggest_1" {
 		return nil
 	}
-	query := map[string]string{"q": vars["GRIDICS_LOCATION_QUERY"], "limit": vars["GRIDICS_LOCATION_LIMIT"]}
+	query := map[string]any{"q": vars["GRIDICS_LOCATION_QUERY"], "limit": vars["GRIDICS_LOCATION_LIMIT"]}
 	for _, key := range []string{"country", "language", "proximity", "bbox"} {
 		if value := vars["GRIDICS_LOCATION_"+strings.ToUpper(key)]; value != "" {
 			query[key] = value
@@ -205,7 +212,7 @@ func locationStep(item step, results []any, vars map[string]string, session stri
 			return nil
 		}
 		item.Path = "/v2/locations/retrieve/" + url.PathEscape(suggestions[0].(map[string]any)["gridics_id"].(string))
-		query = map[string]string{"session_token": session}
+		query = map[string]any{"session_token": session}
 	} else {
 		query["session_token"] = session
 	}
@@ -390,10 +397,10 @@ func workflow(id string, results []any) any {
 			rows = append(rows, values...)
 		}
 		last, _ := results[len(results)-1].(map[string]any)
-        envelope, _ := last["data"].(map[string]any)
-        pagination, _ := envelope["pagination"].(map[string]any)
-        cursor, _ := pagination["next_cursor"].(string)
-        return map[string]any{"kind": "bounded_export", "rows": rows, "row_count": len(rows), "pages": len(results), "complete": cursor == ""}
+		envelope, _ := last["data"].(map[string]any)
+		pagination, _ := envelope["pagination"].(map[string]any)
+		cursor, _ := pagination["next_cursor"].(string)
+		return map[string]any{"kind": "bounded_export", "rows": rows, "row_count": len(rows), "pages": len(results), "complete": cursor == ""}
 	case "10":
 		rows := []any{}
 		for index, raw := range results {
@@ -512,14 +519,22 @@ func Execute(id string, overrides map[string]any) (int, map[string]any) {
 			}
 			item = adjusted
 		}
-        if id == "11" && item.Name == "candidates" && !dry {
-            first, _ := results[0].(map[string]any)
-            data, _ := first["data"].(map[string]any)
-            fields, _ := data["data"].([]any)
-            available := false
-            for _, raw := range fields { field, _ := raw.(map[string]any); if field["name"] == "development.max_buildable_area" && field["caller_available"] == true && field["selectable"] == true { available = true } }
-            if !available { results = append(results, map[string]any{"name": item.Name, "status": "unavailable", "http_status": nil, "request_sent": false, "data": map[string]any{"messages": []any{"capacity_fields unavailable"}}}); continue }
-        }
+		if id == "11" && item.Name == "candidates" && !dry {
+			first, _ := results[0].(map[string]any)
+			data, _ := first["data"].(map[string]any)
+			fields, _ := data["data"].([]any)
+			available := false
+			for _, raw := range fields {
+				field, _ := raw.(map[string]any)
+				if field["name"] == "development.max_buildable_area" && field["caller_available"] == true && field["selectable"] == true {
+					available = true
+				}
+			}
+			if !available {
+				results = append(results, map[string]any{"name": item.Name, "status": "unavailable", "http_status": nil, "request_sent": false, "data": map[string]any{"messages": []any{"capacity_fields unavailable"}}})
+				continue
+			}
+		}
 		result := call(baseURL, apiKey, item, dry)
 		if id == "18" {
 			if apiKey != "" {

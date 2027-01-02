@@ -1,6 +1,496 @@
 {
   "components": {
     "schemas": {
+      "AbuttingBoundarySetback": {
+        "additionalProperties": false,
+        "description": "A future source-backed requirement for a classified boundary facing the subject.",
+        "properties": {
+          "boundary_type": {
+            "enum": [
+              "primary_frontage",
+              "secondary_frontage",
+              "side",
+              "rear",
+              "water"
+            ],
+            "title": "Boundary Type",
+            "type": "string"
+          },
+          "building_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Building Id",
+            "type": "string"
+          },
+          "required_setback_ft": {
+            "items": {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Required Setback Ft",
+            "type": "array"
+          },
+          "source_ref": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Source Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "building_id",
+          "boundary_type",
+          "required_setback_ft",
+          "source_ref"
+        ],
+        "title": "AbuttingBoundarySetback",
+        "type": "object"
+      },
+      "AbuttingParcelDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "buildings": {
+            "items": {
+              "$ref": "#/components/schemas/ParcelBuildingProjection"
+            },
+            "maxItems": 100,
+            "title": "Buildings",
+            "type": "array"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/AbuttingParcelIdentity"
+          },
+          "setback_relative_to_subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AbuttingRelativeSetback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zoning_state": {
+            "$ref": "#/components/schemas/ResourceState"
+          }
+        },
+        "required": [
+          "identity",
+          "zoning_state"
+        ],
+        "title": "AbuttingParcelDetail",
+        "type": "object"
+      },
+      "AbuttingParcelIdentity": {
+        "additionalProperties": false,
+        "properties": {
+          "abutting_parcel_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abutting Parcel Ids"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "apn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apn"
+          },
+          "bearing_degrees": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 360.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bearing Degrees"
+          },
+          "centroid": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCentroid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "N",
+                  "NE",
+                  "E",
+                  "SE",
+                  "S",
+                  "SW",
+                  "W",
+                  "NW"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "direction_state": {
+            "$ref": "#/components/schemas/ResourceState"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "place_id": {
+            "title": "Place Id",
+            "type": "string"
+          },
+          "postal_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Postal Code"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          }
+        },
+        "required": [
+          "id",
+          "place_id",
+          "direction_state"
+        ],
+        "title": "AbuttingParcelIdentity",
+        "type": "object"
+      },
+      "AbuttingParcelMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "included_groups": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Included Groups",
+            "type": "array"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "resource_states": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ResourceState"
+            },
+            "title": "Resource States",
+            "type": "object"
+          },
+          "response_profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "legacy",
+                  "compact",
+                  "expanded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Profile"
+          },
+          "selected_fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Selected Fields",
+            "type": "array"
+          },
+          "source_unit_system": {
+            "anyOf": [
+              {
+                "enum": [
+                  "imperial",
+                  "metric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Unit System"
+          },
+          "unit_system": {
+            "default": "imperial",
+            "description": "Units for unit-neutral measurements. Imperial uses feet, square feet and densities per acre. Metric uses meters, square meters and densities per hectare. Legacy fields with explicit unit suffixes retain those units.",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "title": "Unit System",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "included_groups",
+          "selected_fields"
+        ],
+        "title": "AbuttingParcelMeta",
+        "type": "object"
+      },
+      "AbuttingParcelProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "abutting": {
+            "items": {
+              "$ref": "#/components/schemas/AbuttingParcelDetail"
+            },
+            "maxItems": 100,
+            "title": "Abutting",
+            "type": "array"
+          },
+          "buildings": {
+            "items": {
+              "$ref": "#/components/schemas/ParcelBuildingProjection"
+            },
+            "maxItems": 100,
+            "title": "Buildings",
+            "type": "array"
+          },
+          "calculation_provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calculation_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "existing_building_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExistingBuildingSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelGeographyDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identity": {
+            "$ref": "#/components/schemas/ParcelIdentity"
+          },
+          "lot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LotDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "site_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelSiteContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uses": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseItem"
+                },
+                "maxItems": 500,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses"
+          },
+          "zoning_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelZoningCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "identity"
+        ],
+        "title": "AbuttingParcelProjection",
+        "type": "object"
+      },
+      "AbuttingParcelResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AbuttingParcelProjection"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/AbuttingParcelMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "AbuttingParcelResponse",
+        "type": "object"
+      },
+      "AbuttingRelativeSetback": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceFreshness"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reference_parcel_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Reference Parcel Id",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ResourceState"
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "const": "shared_boundary_classification_unavailable",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason"
+          },
+          "units": {
+            "const": "ft",
+            "default": "ft",
+            "title": "Units",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AbuttingBoundarySetback"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "state",
+          "reference_parcel_id"
+        ],
+        "title": "AbuttingRelativeSetback",
+        "type": "object"
+      },
       "AddressLookup": {
         "additionalProperties": false,
         "properties": {
@@ -22,6 +512,631 @@
           "postal_code"
         ],
         "title": "AddressLookup",
+        "type": "object"
+      },
+      "ApplicableTypology": {
+        "additionalProperties": false,
+        "properties": {
+          "calibration_type": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "ApplicableTypology",
+        "type": "object"
+      },
+      "BuildingTypologyOverlay": {
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attributes"
+          },
+          "calibration_type": {
+            "const": 2,
+            "default": 2,
+            "title": "Calibration Type",
+            "type": "integer"
+          },
+          "classification": {
+            "const": "building_typology",
+            "default": "building_typology",
+            "title": "Classification",
+            "type": "string"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
+          "gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Id"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "source_links": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningSourceLink"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Links"
+          }
+        },
+        "title": "BuildingTypologyOverlay",
+        "type": "object"
+      },
+      "CalibrationAttribute": {
+        "additionalProperties": false,
+        "properties": {
+          "AttributeType": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attributetype"
+          },
+          "AttributeValue": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attributevalue"
+          },
+          "Description": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "Id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "IsEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isenabled"
+          }
+        },
+        "title": "CalibrationAttribute",
+        "type": "object"
+      },
+      "CalibrationFlag": {
+        "additionalProperties": false,
+        "properties": {
+          "FieldAttributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CalibrationAttribute"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fieldattributes"
+          },
+          "Value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "ValueAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/CalibrationAttribute"
+            },
+            "maxItems": 100,
+            "title": "Valueattributes",
+            "type": "array"
+          }
+        },
+        "title": "CalibrationFlag",
+        "type": "object"
+      },
+      "CalibrationValue": {
+        "additionalProperties": false,
+        "properties": {
+          "FieldAttributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CalibrationAttribute"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fieldattributes"
+          },
+          "Value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "ValueAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/CalibrationAttribute"
+            },
+            "maxItems": 100,
+            "title": "Valueattributes",
+            "type": "array"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "const": "not_regulated",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit source sentinel for an uncapped level limit.",
+            "title": "State"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Unit of the numeric Value; source units for raw calibration.",
+            "title": "Units"
+          }
+        },
+        "title": "CalibrationValue",
+        "type": "object"
+      },
+      "CapacityValue": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceFreshness"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_path": {
+            "title": "Source Path",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ResourceState"
+          },
+          "units": {
+            "enum": [
+              "sqft",
+              "sqm",
+              "units",
+              "rooms"
+            ],
+            "title": "Units",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "state",
+          "units",
+          "source_path"
+        ],
+        "title": "CapacityValue",
+        "type": "object"
+      },
+      "CensusCounty": {
+        "additionalProperties": false,
+        "properties": {
+          "fips": {
+            "pattern": "^[0-9]{5}$",
+            "title": "Fips",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "vintage": {
+            "title": "Vintage",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fips",
+          "name",
+          "vintage",
+          "source_url"
+        ],
+        "title": "CensusCounty",
+        "type": "object"
+      },
+      "CensusEstimate": {
+        "additionalProperties": false,
+        "properties": {
+          "geography_vintage": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geography Vintage"
+          },
+          "margin_of_error": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Margin Of Error"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "period_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start"
+          },
+          "source": {
+            "enum": [
+              "us_census_acs5",
+              "us_census_acs1",
+              "us_census_pep",
+              "us_census_decennial_pl"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "variable": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "CensusEstimate",
+        "type": "object"
+      },
+      "CensusPlaceSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "counties": {
+            "items": {
+              "$ref": "#/components/schemas/CensusCounty"
+            },
+            "title": "Counties",
+            "type": "array"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "currency_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency Code"
+          },
+          "estimates": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CensusEstimate"
+            },
+            "title": "Estimates",
+            "type": "object"
+          },
+          "geoid": {
+            "pattern": "^(?:[0-9]{5}|[0-9]{7}|[0-9]{10})$",
+            "title": "Geoid",
+            "type": "string"
+          },
+          "housing_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Housing Units"
+          },
+          "median_household_income": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Household Income"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "place_id": {
+            "title": "Place Id",
+            "type": "string"
+          },
+          "place_type": {
+            "enum": [
+              "municipality",
+              "statistical_place",
+              "county",
+              "county_subdivision"
+            ],
+            "title": "Place Type",
+            "type": "string"
+          },
+          "population": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Population"
+          },
+          "state_code": {
+            "title": "State Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place_id",
+          "name",
+          "geoid",
+          "country_code",
+          "state_code",
+          "place_type",
+          "counties",
+          "population",
+          "housing_units",
+          "median_household_income",
+          "currency_code",
+          "estimates"
+        ],
+        "title": "CensusPlaceSummary",
         "type": "object"
       },
       "CoordinateLookup": {
@@ -77,58 +1192,399 @@
         "title": "DebtRecord",
         "type": "object"
       },
-      "EffectiveSetbacks": {
+      "DevelopmentCapacity": {
         "additionalProperties": false,
+        "description": "Calculated alternatives for this source building, never additive entitlements.",
         "properties": {
-          "primary_frontage_ft": {
+          "basis": {
+            "const": "source_building_calculation",
+            "default": "source_building_calculation",
+            "title": "Basis",
+            "type": "string"
+          },
+          "max_building_area": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ResourceValue_list_float__"
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_building_area_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_building_area for caller-selected units."
+          },
+          "max_building_footprint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_building_footprint_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_building_footprint for caller-selected units."
+          },
+          "max_commercial_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_commercial_area_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_commercial_area for caller-selected units."
+          },
+          "max_dwelling_units": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
               },
               {
                 "type": "null"
               }
             ]
+          },
+          "max_lodging_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_lodging_area_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_lodging_area for caller-selected units."
+          },
+          "max_lodging_rooms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_office_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_office_area_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_office_area for caller-selected units."
+          },
+          "max_residential_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "max_residential_area_sqft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapacityValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use max_residential_area for caller-selected units."
+          }
+        },
+        "title": "DevelopmentCapacity",
+        "type": "object"
+      },
+      "EffectiveSetbacks": {
+        "additionalProperties": false,
+        "properties": {
+          "penthouse_primary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "penthouse_rear": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "penthouse_secondary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "penthouse_side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "primary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "primary_frontage_ft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy setback in feet. Use primary_frontage for caller-selected units.",
+            "x-units": "ft"
+          },
+          "rear": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "rear_ft": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ResourceValue_list_float__"
+                "$ref": "#/components/schemas/SetbackValue"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy setback in feet. Use rear for caller-selected units.",
+            "x-units": "ft"
+          },
+          "secondary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "secondary_frontage_ft": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ResourceValue_list_float__"
+                "$ref": "#/components/schemas/SetbackValue"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy setback in feet. Use secondary_frontage for caller-selected units.",
+            "x-units": "ft"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "side_ft": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ResourceValue_list_float__"
+                "$ref": "#/components/schemas/SetbackValue"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy setback in feet. Use side for caller-selected units.",
+            "x-units": "ft"
+          },
+          "tower_primary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "tower_rear": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "tower_secondary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "tower_side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "tower_water": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "water": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetbackValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "water_ft": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ResourceValue_list_float__"
+                "$ref": "#/components/schemas/SetbackValue"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy setback in feet. Use water for caller-selected units.",
+            "x-units": "ft"
           }
         },
         "title": "EffectiveSetbacks",
@@ -138,6 +1594,17 @@
         "additionalProperties": false,
         "description": "Aggregate GAPI building facts; not a per-building attribution.",
         "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
           "area_sqft": {
             "anyOf": [
               {
@@ -146,12 +1613,24 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use area for caller-selected units."
           },
           "count": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ResourceValue_int_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dor_use_labels": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_str__"
               },
               {
                 "type": "null"
@@ -172,6 +1651,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ResourceValue_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "use_classification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_str__"
               },
               {
                 "type": "null"
@@ -313,6 +1802,121 @@
         "title": "GeoJsonPolygon",
         "type": "object"
       },
+      "InternalOverlay": {
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attributes"
+          },
+          "calibration_type": {
+            "const": 3,
+            "default": 3,
+            "title": "Calibration Type",
+            "type": "integer"
+          },
+          "classification": {
+            "const": "internal",
+            "default": "internal",
+            "title": "Classification",
+            "type": "string"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
+          "gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Id"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "source_links": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningSourceLink"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Links"
+          }
+        },
+        "title": "InternalOverlay",
+        "type": "object"
+      },
       "LocationFeature": {
         "properties": {
           "geometry": {
@@ -425,7 +2029,31 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy area in acres. Use area for caller-selected units."
+          },
+          "area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
+          "calculated_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
           },
           "calculated_area_sqft": {
             "anyOf": [
@@ -435,7 +2063,9 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use calculated_area for caller-selected units."
           },
           "existing_land_use": {
             "anyOf": [
@@ -467,6 +2097,17 @@
               }
             ]
           },
+          "parcel_shape_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
+          },
           "parcel_shape_area_sqft": {
             "anyOf": [
               {
@@ -475,7 +2116,20 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use parcel_shape_area for caller-selected units."
+          },
+          "tax_record_area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response area"
           },
           "tax_record_area_sqft": {
             "anyOf": [
@@ -485,7 +2139,9 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy area in square feet. Use tax_record_area for caller-selected units."
           },
           "vacant": {
             "anyOf": [
@@ -501,9 +2157,314 @@
         "title": "LotDetail",
         "type": "object"
       },
+      "MarketCatalogItem": {
+        "properties": {
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "entitled": {
+            "title": "Entitled",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "market_key": {
+            "title": "Market Key",
+            "type": "string"
+          },
+          "market_type": {
+            "title": "Market Type",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "place_count": {
+            "title": "Place Count",
+            "type": "integer"
+          },
+          "places_data": {
+            "$ref": "#/components/schemas/MarketPlacesDataPreview"
+          },
+          "state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Code"
+          }
+        },
+        "required": [
+          "id",
+          "market_key",
+          "name",
+          "market_type",
+          "country_code",
+          "state_code",
+          "place_count",
+          "metadata",
+          "entitled"
+        ],
+        "title": "MarketCatalogItem",
+        "type": "object"
+      },
+      "MarketCatalogResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MarketCatalogItem"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MarketRequestMetadata"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/MarketPageMetadata"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "meta"
+        ],
+        "title": "MarketCatalogResponse",
+        "type": "object"
+      },
+      "MarketPageMetadata": {
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "next_cursor",
+          "has_more"
+        ],
+        "title": "MarketPageMetadata",
+        "type": "object"
+      },
+      "MarketPlaceItem": {
+        "properties": {
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "county_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "County Name"
+          },
+          "custom_gridics_place_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Gridics Place Id"
+          },
+          "fips_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fips Code"
+          },
+          "gridics_data_checked_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Data Checked At"
+          },
+          "gridics_data_status": {
+            "title": "Gridics Data Status",
+            "type": "string"
+          },
+          "gridics_place_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Place Id"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "place_type": {
+            "title": "Place Type",
+            "type": "string"
+          },
+          "places_data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CensusPlaceSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "state_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Code"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "place_type",
+          "country_code",
+          "state_code",
+          "county_name",
+          "timezone",
+          "gridics_place_id",
+          "custom_gridics_place_id",
+          "fips_code",
+          "gridics_data_status",
+          "gridics_data_checked_at",
+          "role"
+        ],
+        "title": "MarketPlaceItem",
+        "type": "object"
+      },
+      "MarketPlacesDataPreview": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CensusPlaceSummary"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/MarketPageMetadata"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "title": "MarketPlacesDataPreview",
+        "type": "object"
+      },
+      "MarketPlacesResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MarketPlaceItem"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MarketRequestMetadata"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/MarketPageMetadata"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "meta"
+        ],
+        "title": "MarketPlacesResponse",
+        "type": "object"
+      },
+      "MarketRequestMetadata": {
+        "properties": {
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "MarketRequestMetadata",
+        "type": "object"
+      },
       "ParcelBuildingProjection": {
         "additionalProperties": false,
         "properties": {
+          "development_capacity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DevelopmentCapacity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "frontages": {
             "anyOf": [
               {
@@ -540,6 +2501,30 @@
               }
             ]
           },
+          "primary_secondary_frontage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
+          "primary_secondary_frontage_ft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "deprecated": true,
+            "description": "Legacy length in feet. Use primary_secondary_frontage for caller-selected units.",
+            "x-units": "ft"
+          },
           "setbacks": {
             "anyOf": [
               {
@@ -549,6 +2534,20 @@
                 "type": "null"
               }
             ]
+          },
+          "source_jurisdiction_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Jurisdiction Ids"
           },
           "standards": {
             "anyOf": [
@@ -582,6 +2581,337 @@
           }
         },
         "title": "ParcelBuildingProjection",
+        "type": "object"
+      },
+      "ParcelCalculationProvenance": {
+        "additionalProperties": false,
+        "properties": {
+          "actuality_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actuality Code"
+          },
+          "data_source_category_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Source Category Code"
+          },
+          "jurisdiction_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jurisdiction Ids"
+          },
+          "last_updated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Updated"
+          },
+          "record_data_source_category_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Data Source Category Code"
+          },
+          "record_gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Gridics Id"
+          },
+          "source_place_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Place Ids"
+          },
+          "source_unit_system": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Unit System"
+          },
+          "status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Code"
+          },
+          "zoning_code_status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zoning Code Status Code"
+          },
+          "zoning_code_version_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zoning Code Version Id"
+          }
+        },
+        "title": "ParcelCalculationProvenance",
+        "type": "object"
+      },
+      "ParcelCalculationSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "far_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Far Enabled"
+          },
+          "flr_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flr Enabled"
+          },
+          "lodging_density_rounding_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lodging Density Rounding Code"
+          },
+          "max_commercial_tower_length": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Commercial Tower Length"
+          },
+          "max_offsite_parking_distance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Offsite Parking Distance"
+          },
+          "max_possible_lot_depth": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Possible Lot Depth"
+          },
+          "max_possible_lot_width": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Possible Lot Width"
+          },
+          "max_residential_tower_length": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Residential Tower Length"
+          },
+          "measurement_units": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Units"
+          },
+          "min_building_dimension": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Building Dimension"
+          },
+          "min_split_zoning_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Split Zoning Percent"
+          },
+          "nonconformity_percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nonconformity Percent"
+          },
+          "pedestrian_cross_block_dimension": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedestrian Cross Block Dimension"
+          },
+          "residential_density_rounding_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Residential Density Rounding Code"
+          },
+          "specific_parking_rounding_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specific Parking Rounding Code"
+          },
+          "total_parking_rounding_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Parking Rounding Code"
+          },
+          "vehicular_cross_block_dimension": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicular Cross Block Dimension"
+          }
+        },
+        "title": "ParcelCalculationSettings",
         "type": "object"
       },
       "ParcelCentroid": {
@@ -638,8 +2968,22 @@
       },
       "ParcelDesignation": {
         "additionalProperties": false,
-        "description": "Literal source label and its aligned identifier, never inferred applicability.",
+        "description": "Literal source label and its aligned metadata.",
         "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source land-use category when resolved by layer ID.",
+            "title": "Category"
+          },
           "id": {
             "anyOf": [
               {
@@ -691,12 +3035,60 @@
             "title": "Request Id",
             "type": "string"
           },
+          "resource_states": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ResourceState"
+            },
+            "title": "Resource States",
+            "type": "object"
+          },
+          "response_profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "legacy",
+                  "compact",
+                  "expanded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Profile"
+          },
           "selected_fields": {
             "items": {
               "type": "string"
             },
             "title": "Selected Fields",
             "type": "array"
+          },
+          "source_unit_system": {
+            "anyOf": [
+              {
+                "enum": [
+                  "imperial",
+                  "metric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Unit System"
+          },
+          "unit_system": {
+            "default": "imperial",
+            "description": "Units for unit-neutral measurements. Imperial uses feet, square feet and densities per acre. Metric uses meters, square meters and densities per hectare. Legacy fields with explicit unit suffixes retain those units.",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "title": "Unit System",
+            "type": "string"
           }
         },
         "required": [
@@ -711,6 +3103,21 @@
         "additionalProperties": false,
         "description": "Bounded selector response for one authorized parcel.",
         "properties": {
+          "abutting": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AbuttingParcelDetail"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abutting"
+          },
           "buildings": {
             "items": {
               "$ref": "#/components/schemas/ParcelBuildingProjection"
@@ -718,6 +3125,26 @@
             "maxItems": 100,
             "title": "Buildings",
             "type": "array"
+          },
+          "calculation_provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calculation_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "existing_building_summary": {
             "anyOf": [
@@ -742,10 +3169,45 @@
           "identity": {
             "$ref": "#/components/schemas/ParcelIdentity"
           },
+          "lot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LotDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "site_context": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ParcelSiteContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uses": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseItem"
+                },
+                "maxItems": 500,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses"
+          },
+          "zoning_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelZoningCode"
               },
               {
                 "type": "null"
@@ -779,6 +3241,18 @@
       "ParcelFrontage": {
         "additionalProperties": false,
         "properties": {
+          "frontage_label": {
+            "default": "unknown",
+            "enum": [
+              "primary",
+              "secondary",
+              "side",
+              "rear",
+              "unknown"
+            ],
+            "title": "Frontage Label",
+            "type": "string"
+          },
           "frontage_type": {
             "anyOf": [
               {
@@ -790,6 +3264,42 @@
             ],
             "title": "Frontage Type"
           },
+          "measurement_units": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Units"
+          },
+          "minimum_thoroughfare_width": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Thoroughfare Width"
+          },
+          "segments": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_float__"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
+          },
           "segments_ft": {
             "anyOf": [
               {
@@ -798,7 +3308,43 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy length in feet. Use segments for caller-selected units.",
+            "x-units": "ft"
+          },
+          "setback": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Setback"
+          },
+          "source_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Label"
+          },
+          "total_length": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "total_length_ft": {
             "anyOf": [
@@ -808,7 +3354,10 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy length in feet. Use total_length for caller-selected units.",
+            "x-units": "ft"
           }
         },
         "title": "ParcelFrontage",
@@ -1240,6 +3789,36 @@
               }
             ]
           },
+          "county_future_land_use": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_ParcelDesignation__"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "faa_designation_reported": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "faa_designations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_ParcelDesignation__"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "flood_zones": {
             "anyOf": [
               {
@@ -1291,6 +3870,16 @@
             ]
           },
           "land_use_designations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_list_ParcelDesignation__"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "municipal_future_land_use": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ResourceValue_list_ParcelDesignation__"
@@ -1380,9 +3969,85 @@
         "title": "ParcelTaxHistoryResponse",
         "type": "object"
       },
+      "ParcelUseAttribute": {
+        "additionalProperties": false,
+        "properties": {
+          "attribute_type": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attribute Type"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "title": "ParcelUseAttribute",
+        "type": "object"
+      },
       "ParcelUseItem": {
         "additionalProperties": false,
         "properties": {
+          "allowance_attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowance Attributes"
+          },
           "building_id": {
             "anyOf": [
               {
@@ -1404,6 +4069,17 @@
               }
             ],
             "title": "Category"
+          },
+          "category_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Code"
           },
           "condition_id": {
             "anyOf": [
@@ -1442,6 +4118,34 @@
             ],
             "title": "Label"
           },
+          "label_attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label Attributes"
+          },
+          "limit_attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Attributes"
+          },
           "name": {
             "anyOf": [
               {
@@ -1452,6 +4156,20 @@
               }
             ],
             "title": "Name"
+          },
+          "parking_attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parking Attributes"
           },
           "permission": {
             "title": "Permission",
@@ -1468,6 +4186,18 @@
       "ParcelUseSummary": {
         "additionalProperties": false,
         "properties": {
+          "allowed": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed"
+          },
           "categories": {
             "items": {
               "$ref": "#/components/schemas/UseCategorySummary"
@@ -1475,6 +4205,30 @@
             "maxItems": 50,
             "title": "Categories",
             "type": "array"
+          },
+          "not_allowed": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Allowed"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
           }
         },
         "title": "ParcelUseSummary",
@@ -1530,9 +4284,331 @@
         "title": "ParcelUsesResponse",
         "type": "object"
       },
+      "ParcelVariance": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "type_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type Code"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "ParcelVariance",
+        "type": "object"
+      },
+      "ParcelZoningCode": {
+        "additionalProperties": false,
+        "description": "Zoning code associated with the parcel calculation record.",
+        "properties": {
+          "actual_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Version"
+          },
+          "additional_place_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Place Ids"
+          },
+          "calibration_status_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Status Label"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Date"
+          },
+          "gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Id"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "last_reviewed_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reviewed Date"
+          },
+          "market_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market Name"
+          },
+          "market_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market State"
+          },
+          "municipality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipality"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "regulation_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regulation Name"
+          },
+          "regulation_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regulation Url"
+          },
+          "status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Code"
+          },
+          "unit_system_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit System Code"
+          }
+        },
+        "title": "ParcelZoningCode",
+        "type": "object"
+      },
       "ParcelZoningDetail": {
         "additionalProperties": false,
         "properties": {
+          "additional_regulations": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningOverlay"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Informational overlays (calibration type 4), in source order.",
+            "title": "Additional Regulations"
+          },
+          "allowance_context": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningAllowanceContext"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowance Context"
+          },
+          "applicable_typologies": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ApplicableTypology"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applicable Typologies"
+          },
+          "building_typologies": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BuildingTypologyOverlay"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicitly selected CalibrationType 2 overlay records.",
+            "title": "Building Typologies"
+          },
+          "calculation_notifications": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningCalculationNotification"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calculation Notifications"
+          },
+          "calculation_status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calculation Status Code"
+          },
+          "calibration_components": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ZoningCalibrationComponent"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Components"
+          },
           "code_name": {
             "anyOf": [
               {
@@ -1570,6 +4646,22 @@
             ],
             "title": "Districts"
           },
+          "internal_overlays": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/InternalOverlay"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicitly selected and separately authorized type 3 records.",
+            "title": "Internal Overlays"
+          },
           "overlays": {
             "anyOf": [
               {
@@ -1585,6 +4677,22 @@
             ],
             "title": "Overlays"
           },
+          "regulatory_overlays": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningOverlay"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Regulatory overlays (calibration type 1), in source order.",
+            "title": "Regulatory Overlays"
+          },
           "resources": {
             "anyOf": [
               {
@@ -1599,6 +4707,21 @@
               }
             ],
             "title": "Resources"
+          },
+          "variances": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelVariance"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variances"
           }
         },
         "title": "ParcelZoningDetail",
@@ -1700,7 +4823,10 @@
           "available",
           "not_available",
           "not_applicable",
-          "no_records"
+          "no_records",
+          "unlimited",
+          "not_regulated",
+          "conditional"
         ],
         "title": "ResourceState",
         "type": "string"
@@ -1720,6 +4846,18 @@
           },
           "state": {
             "$ref": "#/components/schemas/ResourceState"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
           },
           "value": {
             "anyOf": [
@@ -1755,6 +4893,18 @@
           "state": {
             "$ref": "#/components/schemas/ResourceState"
           },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
+          },
           "value": {
             "anyOf": [
               {
@@ -1789,6 +4939,18 @@
           "state": {
             "$ref": "#/components/schemas/ResourceState"
           },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
+          },
           "value": {
             "anyOf": [
               {
@@ -1822,6 +4984,18 @@
           },
           "state": {
             "$ref": "#/components/schemas/ResourceState"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
           },
           "value": {
             "anyOf": [
@@ -1860,6 +5034,18 @@
           "state": {
             "$ref": "#/components/schemas/ResourceState"
           },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
+          },
           "value": {
             "anyOf": [
               {
@@ -1897,6 +5083,18 @@
           "state": {
             "$ref": "#/components/schemas/ResourceState"
           },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
+          },
           "value": {
             "anyOf": [
               {
@@ -1933,6 +5131,18 @@
           },
           "state": {
             "$ref": "#/components/schemas/ResourceState"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
           },
           "value": {
             "anyOf": [
@@ -2006,6 +5216,66 @@
         "title": "SearchScope",
         "type": "object"
       },
+      "SetbackValue": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceFreshness"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interpretation": {
+            "default": "unknown",
+            "enum": [
+              "numeric",
+              "conditional",
+              "legacy_ambiguous",
+              "unknown"
+            ],
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ResourceState"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Explicit measurement unit when applicable.",
+            "title": "Units"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "SetbackValue",
+        "type": "object"
+      },
       "SimpleParcelFilters": {
         "additionalProperties": false,
         "properties": {
@@ -2035,6 +5305,19 @@
             ],
             "title": "Apn"
           },
+          "maximum_lot_area": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Maximum in units selected by unit_system.",
+            "title": "Maximum Lot Area"
+          },
           "maximum_lot_area_sqft": {
             "anyOf": [
               {
@@ -2045,8 +5328,22 @@
                 "type": "null"
               }
             ],
-            "description": "Not currently available: the source filter is not yet proven.",
+            "deprecated": true,
+            "description": "Maximum in square feet. Use maximum_lot_area.",
             "title": "Maximum Lot Area Sqft"
+          },
+          "minimum_lot_area": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minimum in units selected by unit_system.",
+            "title": "Minimum Lot Area"
           },
           "minimum_lot_area_sqft": {
             "anyOf": [
@@ -2058,7 +5355,8 @@
                 "type": "null"
               }
             ],
-            "description": "Not currently available: the source filter is not yet proven. Use address, APN or vacancy filters.",
+            "deprecated": true,
+            "description": "Minimum in square feet. Use minimum_lot_area.",
             "title": "Minimum Lot Area Sqft"
           },
           "vacant": {
@@ -2125,6 +5423,16 @@
             "minItems": 1,
             "title": "Place Ids",
             "type": "array"
+          },
+          "unit_system": {
+            "default": "imperial",
+            "description": "Units for neutral lot-area bounds.",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "title": "Unit System",
+            "type": "string"
           }
         },
         "required": [
@@ -2272,6 +5580,29 @@
             "title": "Category",
             "type": "string"
           },
+          "category_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Code"
+          },
+          "not_allowed": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Allowed"
+          },
           "total": {
             "minimum": 0.0,
             "title": "Total",
@@ -2284,6 +5615,257 @@
           "total"
         ],
         "title": "UseCategorySummary",
+        "type": "object"
+      },
+      "ZoningAllowanceContext": {
+        "additionalProperties": false,
+        "properties": {
+          "building_typology_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Building Typology Id"
+          },
+          "building_typology_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Building Typology Name"
+          },
+          "distance_to_nearest_low_density_zone": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance To Nearest Low Density Zone"
+          },
+          "district_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Code"
+          },
+          "measurement_units": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measurement Units"
+          },
+          "street_parking_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Street Parking Enabled"
+          },
+          "street_parking_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Street Parking Type"
+          },
+          "typology_default_from_overlay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typology Default From Overlay"
+          }
+        },
+        "title": "ZoningAllowanceContext",
+        "type": "object"
+      },
+      "ZoningCalculationNotification": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "integer"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "type_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type Code"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "ZoningCalculationNotification",
+        "type": "object"
+      },
+      "ZoningCalibrationComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias"
+          },
+          "building_typology_mandatory": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Building Typology Mandatory"
+          },
+          "default_building_typology_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Building Typology Id"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gridics Id"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "not_calibrated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Calibrated"
+          },
+          "not_calibrated_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Calibrated Reason"
+          },
+          "planned_development": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Development"
+          }
+        },
+        "title": "ZoningCalibrationComponent",
         "type": "object"
       },
       "ZoningDistrict": {
@@ -2361,6 +5943,38 @@
               }
             ]
           },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Registered selectors within included groups.",
+            "title": "Fields"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exact zoning resource groups.",
+            "title": "Include"
+          },
           "place_id": {
             "anyOf": [
               {
@@ -2374,6 +5988,39 @@
             ],
             "description": "Optional entitled county to disambiguate a locator; normally omitted.",
             "title": "Place Id"
+          },
+          "response_profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "legacy",
+                  "compact",
+                  "expanded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Compact, expanded, or legacy response contract. Omit for the deployment default.",
+            "title": "Response Profile"
+          },
+          "unit_system": {
+            "anyOf": [
+              {
+                "enum": [
+                  "imperial",
+                  "metric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Units for unit-neutral measurements. Defaults to imperial.",
+            "title": "Unit System"
           }
         },
         "title": "ZoningLookupRequest",
@@ -2382,6 +6029,37 @@
       "ZoningOverlay": {
         "additionalProperties": false,
         "properties": {
+          "attributes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseAttribute"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attributes"
+          },
+          "calibration_type": {
+            "enum": [
+              1,
+              4
+            ],
+            "title": "Calibration Type",
+            "type": "integer"
+          },
+          "classification": {
+            "enum": [
+              "regulatory",
+              "informational"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
           "code": {
             "anyOf": [
               {
@@ -2404,6 +6082,30 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sanitized presentation HTML.",
+            "title": "Description Html"
+          },
+          "gridics_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Gridics identifier for the source overlay designation.",
+            "title": "Gridics Id"
+          },
           "id": {
             "anyOf": [
               {
@@ -2425,8 +6127,27 @@
               }
             ],
             "title": "Name"
+          },
+          "source_links": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ZoningSourceLink"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Links"
           }
         },
+        "required": [
+          "calibration_type",
+          "classification"
+        ],
         "title": "ZoningOverlay",
         "type": "object"
       },
@@ -2455,12 +6176,71 @@
             ],
             "title": "Calculation Version"
           },
+          "included_groups": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Included Groups"
+          },
           "request_id": {
             "title": "Request Id",
             "type": "string"
           },
           "resource_state": {
             "$ref": "#/components/schemas/ResourceState"
+          },
+          "response_profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "legacy",
+                  "compact",
+                  "expanded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Profile"
+          },
+          "selected_fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Fields"
+          },
+          "source_unit_system": {
+            "anyOf": [
+              {
+                "enum": [
+                  "imperial",
+                  "metric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Unit System"
           },
           "source_updated_at": {
             "anyOf": [
@@ -2472,6 +6252,16 @@
               }
             ],
             "title": "Source Updated At"
+          },
+          "unit_system": {
+            "default": "imperial",
+            "description": "Units for unit-neutral measurements. Imperial uses feet, square feet and densities per acre. Metric uses meters, square meters and densities per hectare. Legacy fields with explicit unit suffixes retain those units.",
+            "enum": [
+              "imperial",
+              "metric"
+            ],
+            "title": "Unit System",
+            "type": "string"
           }
         },
         "required": [
@@ -2493,27 +6283,69 @@
             "title": "Buildings",
             "type": "array"
           },
+          "calculation_provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calculation_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelCalculationSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "identity": {
             "$ref": "#/components/schemas/ParcelIdentity"
           },
           "uses": {
-            "items": {
-              "$ref": "#/components/schemas/ParcelUseItem"
-            },
-            "maxItems": 100,
-            "title": "Uses",
-            "type": "array"
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParcelUseItem"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses"
           },
           "uses_has_more": {
-            "title": "Uses Has More",
-            "type": "boolean"
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses Has More"
+          },
+          "zoning_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParcelZoningCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "identity",
-          "buildings",
-          "uses",
-          "uses_has_more"
+          "buildings"
         ],
         "title": "ZoningParcelResource",
         "type": "object"
@@ -2698,6 +6530,17 @@
             ],
             "title": "Description"
           },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -2720,9 +6563,102 @@
         "title": "ZoningResource",
         "type": "object"
       },
+      "ZoningSourceLink": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "title": "ZoningSourceLink",
+        "type": "object"
+      },
       "ZoningStandards": {
         "additionalProperties": false,
         "properties": {
+          "bonuses": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated bonus levels, height in the requested units, and percentage changes.",
+            "title": "Bonuses"
+          },
+          "building_dimensions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated building and frontage dimensions in the requested length or area units.",
+            "title": "Building Dimensions"
+          },
+          "calibration_general": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration General"
+          },
+          "density_flags": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationFlag"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Configured density and lodging exchange flags.",
+            "title": "Density Flags"
+          },
+          "envelope_metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ResourceValue_float_"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calculated envelope areas, active frontage depth, and capacity counts.",
+            "title": "Envelope Metrics"
+          },
           "floor_area_ratio": {
             "anyOf": [
               {
@@ -2744,6 +6680,32 @@
             ],
             "title": "Floor Area Ratio Basis"
           },
+          "frontage_rules": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationFlag"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated active-frontage and frontage-form flags, by building.",
+            "title": "Frontage Rules"
+          },
+          "lodging_density": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response density"
+          },
           "lodging_density_rooms_acre": {
             "anyOf": [
               {
@@ -2752,7 +6714,20 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy density per acre. Use lodging_density for caller-selected units."
+          },
+          "max_height": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response length"
           },
           "max_height_ft": {
             "anyOf": [
@@ -2762,7 +6737,10 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy maximum height in feet. Use max_height for caller-selected units.",
+            "x-units": "ft"
           },
           "max_lot_coverage_percent": {
             "anyOf": [
@@ -2784,6 +6762,18 @@
               }
             ]
           },
+          "min_height": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minimum principal building height in the response unit system.",
+            "x-units": "response length"
+          },
           "min_open_space_percent": {
             "anyOf": [
               {
@@ -2794,6 +6784,44 @@
               }
             ]
           },
+          "min_stories": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minimum principal building height in stories.",
+            "x-units": "stories"
+          },
+          "parking": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated spaces per dwelling, room, person or requested square unit, and TOD reduction percentages.",
+            "title": "Parking"
+          },
+          "residential_density": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResourceValue_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-units": "response density"
+          },
           "residential_density_du_acre": {
             "anyOf": [
               {
@@ -2802,7 +6830,39 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "deprecated": true,
+            "description": "Legacy density per acre. Use residential_density for caller-selected units."
+          },
+          "use_areas": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated use area limits in the requested square feet or square meters.",
+            "title": "Use Areas"
+          },
+          "use_limits": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CalibrationValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Calibrated maxima for FAR, FLR, area shares and office levels.",
+            "title": "Use Limits"
           }
         },
         "title": "ZoningStandards",
@@ -2935,7 +6995,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LocationsResponse"
                 }
@@ -3047,7 +7107,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LocationsResponse"
                 }
@@ -3246,7 +7306,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SuggestionsResponse"
                 }
@@ -3364,16 +7424,53 @@
               "description": "Opaque next-page value returned as pagination.next_cursor. Omit it for the first page and pass it back unchanged for the next page.",
               "title": "Cursor"
             }
+          },
+          {
+            "description": "Find markets by name, key, state code, or by an entitled member place name or exact FIPS.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 150,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Find markets by name, key, state code, or by an entitled member place name or exact FIPS.",
+              "title": "Search"
+            }
+          },
+          {
+            "description": "Include available Census summaries for the first five entitled places per market.",
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "places_data",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Include available Census summaries for the first five entitled places per market.",
+              "title": "Include"
+            }
           }
         ],
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "title": "Response Listmarketcatalog",
-                  "type": "object"
+                  "$ref": "#/components/schemas/MarketCatalogResponse"
                 }
               }
             },
@@ -3435,20 +7532,21 @@
             "ApiKeyAuth": []
           }
         ],
-        "summary": "List market availability",
+        "summary": "Search market availability",
         "tags": [
           "v2-markets"
         ],
         "x-gridics-audience": "public",
         "x-gridics-billing-unit": "market_catalog_request",
-        "x-gridics-market-access": "Catalog visibility does not grant data access.",
+        "x-gridics-market-access": "Census summaries and member-place search use effective place entitlements.",
         "x-gridics-plan-requirement": "Active V2 API subscription.",
         "x-gridics-product": "Market Availability",
         "x-gridics-quota-metric": "requests",
         "x-gridics-rate-limit": "Subject to the app's configured rate, quota, and spending controls.",
         "x-gridics-required-capability": "active_v2_api_subscription",
         "x-gridics-workflows": [
-          "browse coverage",
+          "search market coverage",
+          "preview Census data",
           "request market access",
           "pagination"
         ]
@@ -3492,7 +7590,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Listentitledmarkets",
@@ -3594,7 +7692,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Getentitledmarket",
@@ -3720,16 +7818,33 @@
               "description": "Opaque next-page value returned as pagination.next_cursor. Omit it for the first page and pass it back unchanged for the next page.",
               "title": "Cursor"
             }
+          },
+          {
+            "description": "Include a Census summary for each place where a verified Census match exists.",
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "places_data",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Include a Census summary for each place where a verified Census match exists.",
+              "title": "Include"
+            }
           }
         ],
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "title": "Response Listentitledmarketplaces",
-                  "type": "object"
+                  "$ref": "#/components/schemas/MarketPlacesResponse"
                 }
               }
             },
@@ -3805,19 +7920,75 @@
         "x-gridics-required-capability": "active_v2_api_subscription",
         "x-gridics-workflows": [
           "discover places",
+          "read Census summaries",
           "prepare parcel search"
         ]
       }
     },
     "/v2/me": {
       "get": {
-        "description": "Verify the V2 principal and durably record only safe first-success evidence.",
+        "description": "Keep default credential verification intact; enrich only human opt-ins.",
         "operationId": "verifyCredential",
-        "parameters": [],
+        "parameters": [
+          {
+            "description": "Comma-separated platform, applications, application_context projections. application_context requires application_key and customer_id.",
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated platform, applications, application_context projections. application_context requires application_key and customer_id.",
+              "title": "Include"
+            }
+          },
+          {
+            "in": "query",
+            "name": "application_key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Application Key"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 36,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Verifycredential",
@@ -3926,7 +8097,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Lookupparcel",
@@ -4063,7 +8234,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Searchparcels",
@@ -4167,7 +8338,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Listparcelsearchfields",
@@ -4278,7 +8449,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "title": "Response Searchparcelssimple",
@@ -4394,7 +8565,7 @@
             }
           },
           {
-            "description": "Optional response groups: geography, lot, buildings, frontages, zoning, uses, setbacks, standards, and site_context.",
+            "description": "Optional response groups: geography, lot, buildings, frontages, zoning, uses, setbacks, standards, development_capacity, site_context, and abutting. Uses includes complete records (up to 500); abutting includes county-authorized neighbors and their setbacks.",
             "in": "query",
             "name": "include",
             "required": false,
@@ -4410,7 +8581,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Optional response groups: geography, lot, buildings, frontages, zoning, uses, setbacks, standards, and site_context.",
+              "description": "Optional response groups: geography, lot, buildings, frontages, zoning, uses, setbacks, standards, development_capacity, site_context, and abutting. Uses includes complete records (up to 500); abutting includes county-authorized neighbors and their setbacks.",
               "title": "Include"
             }
           },
@@ -4434,12 +8605,78 @@
               "description": "Optional field names within the selected include groups. Omit to return every field in those groups; discover allowed names with GET /v2/parcels/search-fields.",
               "title": "Fields"
             }
+          },
+          {
+            "description": "Units for unit-neutral measurements. Defaults to imperial.",
+            "in": "query",
+            "name": "unit_system",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "imperial",
+                    "metric"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Units for unit-neutral measurements. Defaults to imperial.",
+              "title": "Unit System"
+            }
+          },
+          {
+            "description": "Compact, expanded, or legacy response contract. Omit for the deployment default.",
+            "in": "query",
+            "name": "response_profile",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "legacy",
+                    "compact",
+                    "expanded"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Compact, expanded, or legacy response contract. Omit for the deployment default.",
+              "title": "Response Profile"
+            }
+          },
+          {
+            "description": "Repeated JSON collection filters: collection, scope (records or attributes), where.",
+            "in": "query",
+            "name": "collection_filter",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeated JSON collection filters: collection, scope (records or attributes), where.",
+              "title": "Collection Filter"
+            }
           }
         ],
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ParcelDetailResponse"
                 }
@@ -4518,9 +8755,9 @@
           "v2-parcels"
         ],
         "x-gridics-audience": "public",
-        "x-gridics-billing-unit": "one standard request plus one returned parcel row",
+        "x-gridics-billing-unit": "one standard request plus the subject and requested abutting parcel rows; reserves up to 101 rows with abutting",
         "x-gridics-market-access": "Requires one canonical entitled county Place ID. Unknown and unauthorized parcels or counties share the same not-found response. Includes and fields only narrow existing grants.",
-        "x-gridics-plan-requirement": "Standard parcel access for identity and lot data; zoning_query for zoning, uses, setbacks, and standards.",
+        "x-gridics-plan-requirement": "Standard parcel access for identity and lot data; zoning_query for zoning, uses, setbacks, and standards and abutting parcels. Complete use records are included with uses.",
         "x-gridics-product": "Parcel Detail",
         "x-gridics-quota-metric": "standard_api_calls and parcel_result_rows",
         "x-gridics-rate-limit": "Subject to the app's configured rate, quota, and spending controls.",
@@ -4529,6 +8766,159 @@
           "retrieve parcel identity from the id returned by lookup or search; pass its returned place_id",
           "select lot details",
           "select zoning and setbacks"
+        ]
+      }
+    },
+    "/v2/parcels/{parcel_id}/abutting": {
+      "get": {
+        "description": "Resolves up to 100 abutting parcel IDs in the authorized county. Directions use eight compass sectors and initial WGS84 bearings clockwise from north. Unavailable centroids or coincident points have no direction. Returns the original parcel with detailed neighbors in data.abutting. Each neighbor building retains its own effective setback resources in feet and availability states. These are the neighbor's setbacks, not a determination of subject-parcel transition requirements. setback_relative_to_subject identifies the reference parcel and keeps requirements by building/boundary. Current upstream data lacks shared-boundary classification; this resource is not_available with an explicit reason. Centroid directions never select a relative setback. Unavailable adjacency and empty adjacency are distinguished by meta.resource_states.abutting. Reserves up to 100 result rows; final usage counts only returned neighbors.",
+        "operationId": "getAbuttingParcels",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "parcel_id",
+            "required": true,
+            "schema": {
+              "title": "Parcel Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "place_id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Place Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Units for unit-neutral measurements. Defaults to imperial.",
+            "in": "query",
+            "name": "unit_system",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "imperial",
+                    "metric"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Units for unit-neutral measurements. Defaults to imperial.",
+              "title": "Unit System"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuttingParcelResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Missing, invalid, revoked, or wrong-environment API key."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Parcel or zoning access is not included"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Unknown or unauthorized source or abutting parcel"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "A per-second rate limit, monthly quota, or runtime spending control was exceeded."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Upstream parcel or zoning service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicError"
+                }
+              }
+            },
+            "description": "Required authorization, catalog, limits, usage, or upstream state is unavailable."
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get abutting parcels with zoning, setbacks and relative centroid direction",
+        "tags": [
+          "v2-parcels"
+        ],
+        "x-gridics-audience": "public",
+        "x-gridics-billing-unit": "one standard request plus returned abutting parcel rows; reserves up to 100 rows",
+        "x-gridics-market-access": "Every parcel is resolved within the same canonical entitled county Place ID.",
+        "x-gridics-plan-requirement": "Parcel access and zoning_query with zoning.query permission.",
+        "x-gridics-product": "Parcel Detail",
+        "x-gridics-quota-metric": "standard_api_calls and parcel_result_rows",
+        "x-gridics-rate-limit": "Subject to the app's configured rate, quota, and spending controls.",
+        "x-gridics-required-capability": "parcel_search",
+        "x-gridics-workflows": [
+          "abutting parcel zoning",
+          "relative centroid directions"
         ]
       }
     },
@@ -4588,7 +8978,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ParcelDebtHistoryResponse"
                 }
@@ -4727,7 +9117,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ParcelSaleHistoryResponse"
                 }
@@ -4866,7 +9256,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ParcelTaxHistoryResponse"
                 }
@@ -5005,7 +9395,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ParcelUsesResponse"
                 }
@@ -5113,12 +9503,101 @@
               "title": "Place Id",
               "type": "string"
             }
+          },
+          {
+            "description": "Units for unit-neutral measurements. Defaults to imperial.",
+            "in": "query",
+            "name": "unit_system",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "imperial",
+                    "metric"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Units for unit-neutral measurements. Defaults to imperial.",
+              "title": "Unit System"
+            }
+          },
+          {
+            "description": "Compact, expanded, or legacy response contract. Omit for the deployment default.",
+            "in": "query",
+            "name": "response_profile",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "legacy",
+                    "compact",
+                    "expanded"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Compact, expanded, or legacy response contract. Omit for the deployment default.",
+              "title": "Response Profile"
+            }
+          },
+          {
+            "description": "Exact zoning resource groups; repeat to select groups.",
+            "in": "query",
+            "name": "include",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact zoning resource groups; repeat to select groups.",
+              "title": "Include"
+            }
+          },
+          {
+            "description": "Registered selectors within included groups.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Registered selectors within included groups.",
+              "title": "Fields"
+            }
           }
         ],
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ZoningParcelResponse"
                 }
@@ -5219,7 +9698,8 @@
           "content": {
             "application/json": {
               "example": {
-                "address": "444 Brickell Ave, Miami, FL 33131"
+                "address": "444 Brickell Ave, Miami, FL 33131",
+                "response_profile": "compact"
               },
               "schema": {
                 "$ref": "#/components/schemas/ZoningLookupRequest"
@@ -5231,7 +9711,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ZoningParcelResponse"
                 }
@@ -5356,7 +9836,7 @@
         "responses": {
           "200": {
             "content": {
-              "application/json; charset=utf-8": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ZoningQueryResponse"
                 }

@@ -40,7 +40,7 @@ public static class GridicsCookbook
 
     static async Task<JsonObject> RequestAsync(string baseUrl,string apiKey,JsonObject step,bool dry)
     {
-        var path=step["path"]!.ToString(); var query=step["query"] as JsonObject; if(query is not null&&query.Count>0) path+="?"+string.Join("&",query.Select(x=>$"{Uri.EscapeDataString(x.Key)}={Uri.EscapeDataString(x.Value!.ToString())}")); var url=baseUrl.TrimEnd('/')+path;
+        var path=step["path"]!.ToString(); var query=step["query"] as JsonObject; if(query is not null&&query.Count>0) path+="?"+string.Join("&",query.SelectMany(x=>(x.Value is JsonArray values ? values.Select(v=>v!.ToString()) : new[]{x.Value!.ToString()}).Select(v=>$"{Uri.EscapeDataString(x.Key)}={Uri.EscapeDataString(v)}"))); var url=baseUrl.TrimEnd('/')+path;
         if(dry) return new JsonObject{{"name",step["name"]!.ToString()},{"status","dry_run"},{"request",new JsonObject{{"method",step["method"]!.ToString()},{"url",url},{"headers",new JsonObject{{"x-api-key","[REDACTED]"}}},{"body",step["body"]?.DeepClone()}}}};
         JsonObject? last=null;
         for(var attempt=1;attempt<=(step["max_attempts"]?.GetValue<int>()??3);attempt++){

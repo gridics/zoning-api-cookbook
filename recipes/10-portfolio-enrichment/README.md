@@ -50,11 +50,11 @@ python3 main.py
 cd recipes/10-portfolio-enrichment/nodejs
 node main.mjs
 ```
-### TypeScript 5 / Node.js 20+
+### TypeScript 7 / Node.js 22+
 
 ```bash
 cd recipes/10-portfolio-enrichment/typescript
-npm --prefix ../../.. install
+npm --prefix ../../.. ci
 npm --prefix ../../.. run build
 node ../../../dist/recipes/10-portfolio-enrichment/typescript/main.js
 ```

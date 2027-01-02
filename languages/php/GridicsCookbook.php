@@ -36,7 +36,11 @@ final class GridicsCookbook
     private static function request(string $baseUrl, string $key, array $step, bool $dry): array
     {
         $url = rtrim($baseUrl, '/') . $step['path'];
-        if (!empty($step['query'])) $url .= '?' . http_build_query($step['query']);
+        if (!empty($step['query'])) {
+            $parts = [];
+            foreach ($step['query'] as $name => $values) foreach ((array)$values as $value) $parts[] = rawurlencode($name) . '=' . rawurlencode((string)$value);
+            $url .= '?' . implode('&', $parts);
+        }
         if ($dry) return ['name'=>$step['name'],'status'=>'dry_run','request'=>['method'=>$step['method'],'url'=>$url,'headers'=>['x-api-key'=>'[REDACTED]']] + (isset($step['body']) ? ['body'=>$step['body']] : [])];
         $last = [];
         for ($attempt = 1; $attempt <= ($step['max_attempts']??3); $attempt++) {

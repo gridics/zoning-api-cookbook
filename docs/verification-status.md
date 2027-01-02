@@ -1,11 +1,9 @@
 # Recipe verification status
 
-The cookbook remains a preview. On October 16, 2026, its checked-in contract was
-compared with the public document at
+The cookbook remains a preview. On January 2, 2027, its checked-in contract was
+refreshed from the public document at
 [the Developer Portal](https://developer.gridics.com/openapi/v2/public.json).
-All 20 paths, operations and 68 referenced schemas were identical. The lookup,
-simple search, advanced search, zoning query, address-to-zoning and parcel-zoning
-request schemas also matched the production API's OpenAPI document.
+The published contract contains 21 public paths and 103 schemas. The cookbook now includes 22 recipes; the abutting and expanded parcel examples cover newly documented public capabilities. Public snapshot comparison, typed synthetic response validation, and local/hosted fixture tests are distinct from live data verification.
 Contract agreement does not demonstrate provider readiness or plan access.
 
 `GRIDICS_PARCEL_ID` supplies the public `parcel_id` returned by lookup/search.
@@ -15,7 +13,7 @@ matching entitled `market_id`. It is neither an APN nor a zoning district ID.
 Recipes 19 and 20 offer simpler address-to-zoning and known-parcel workflows.
 Never substitute IDs between unrelated counties, suggestions or workspaces.
 
-Protected live verification offers each of recipes 01–20 and the complete matrix.
+Protected live verification offers each of recipes 01–22 and the complete matrix.
 It runs only from the default branch, requires the production-verification
 protected environment, retains bounded request limits and two parallel languages,
 and accepts only the dedicated verification profile. Running it can consume paid
@@ -59,3 +57,5 @@ TypeScript, PHP, C#, Java and Go. Live production acceptance was not run.
 | 18 | Pass | Not run |
 | 19 | Pass | Not run |
 | 20 | Pass | Not run |
+
+Recipes 21 and 22 were added in January; their fixture verification is included in the current repository CI, not the historical October table. Live verification remains pending until evidence is recorded.

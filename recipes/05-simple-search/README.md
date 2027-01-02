@@ -43,11 +43,11 @@ python3 main.py
 cd recipes/05-simple-search/nodejs
 node main.mjs
 ```
-### TypeScript 5 / Node.js 20+
+### TypeScript 7 / Node.js 22+
 
 ```bash
 cd recipes/05-simple-search/typescript
-npm --prefix ../../.. install
+npm --prefix ../../.. ci
 npm --prefix ../../.. run build
 node ../../../dist/recipes/05-simple-search/typescript/main.js
 ```

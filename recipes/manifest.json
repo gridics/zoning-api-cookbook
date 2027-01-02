@@ -5,7 +5,7 @@
     "default_base_url": "https://api.gridics.com",
     "authentication_header": "x-api-key",
     "contract_source": "contracts/openapi-v2.json",
-    "reviewed_on": "2026-10-13"
+    "reviewed_on": "2027-01-02"
   },
   "defaults": {
     "GRIDICS_MARKET_ID": "market_example",
@@ -746,6 +746,74 @@
           "query": {
             "place_id": "${GRIDICS_PLACE_ID}"
           }
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "slug": "abutting-parcels",
+      "title": "Read abutting parcel zoning and directions",
+      "level": "intermediate",
+      "outcome": "Inspect up to 100 neighboring parcels with centroid directions and building-specific zoning.",
+      "usage": "One standard request; reserves up to 100 result rows, charges returned neighbors. Requires parcel and zoning access.",
+      "endpoints": [
+        "GET /v2/parcels/{parcel_id}/abutting"
+      ],
+      "steps": [
+        {
+          "name": "abutting",
+          "method": "GET",
+          "path": "/v2/parcels/${GRIDICS_PARCEL_ID}/abutting",
+          "query": {
+            "place_id": "${GRIDICS_PLACE_ID}",
+            "unit_system": "metric"
+          },
+          "max_attempts": 1
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "slug": "expanded-parcel-detail",
+      "title": "Compose expanded parcel and zoning details",
+      "level": "intermediate",
+      "outcome": "Select parcel details, uses, setbacks, standards and available development capacity with explicit units and response profiles.",
+      "usage": "Two bounded requests; no automatic retry. Plan, geography and quota apply. The expanded detail request excludes abutting parcels.",
+      "endpoints": [
+        "GET /v2/parcels/{parcel_id}",
+        "POST /v2/zoning/lookup"
+      ],
+      "steps": [
+        {
+          "name": "parcel_detail",
+          "method": "GET",
+          "path": "/v2/parcels/${GRIDICS_PARCEL_ID}",
+          "query": {
+            "place_id": "${GRIDICS_PLACE_ID}",
+            "include": [
+              "lot",
+              "buildings",
+              "zoning",
+              "uses",
+              "setbacks",
+              "standards",
+              "development_capacity"
+            ],
+            "response_profile": "expanded",
+            "unit_system": "metric"
+          },
+          "max_attempts": 1
+        },
+        {
+          "name": "zoning",
+          "method": "POST",
+          "path": "/v2/zoning/lookup",
+          "body": {
+            "address": "${GRIDICS_ADDRESS}",
+            "response_profile": "expanded",
+            "unit_system": "imperial"
+          },
+          "max_attempts": 1
         }
       ]
     }

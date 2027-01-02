@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 FIXTURE_KEY = "fixture_key_not_secret"
@@ -16,6 +17,37 @@ def zoning_resource() -> dict:
         "data": {"identity": {"id": "parcel_example_001", "place_id": "place_example_county", "address": "100 Example Ave", "apn": "000000000001"}, "buildings": [], "uses": [], "uses_has_more": False},
         "meta": {"request_id": "fixture-request-001", "resource_state": "no_records"},
     }
+
+
+def market_catalog() -> dict:
+    return {"data": [{"id": "market_example", "market_key": "example", "name": "Example State", "market_type": "state", "country_code": "US", "state_code": "EX", "place_count": 1, "metadata": {}, "entitled": True}], "pagination": {"next_cursor": None, "has_more": False}, "meta": {"request_id": "fixture-request-001"}}
+
+
+def market_places() -> dict:
+    return {"data": [{"id": "place_example_county", "name": "Example County", "place_type": "county", "country_code": "US", "state_code": "EX", "county_name": "Example County", "timezone": "America/New_York", "gridics_place_id": None, "custom_gridics_place_id": None, "fips_code": None, "gridics_data_status": "available", "gridics_data_checked_at": None, "role": "member"}], "pagination": {"next_cursor": None, "has_more": False}, "meta": {"request_id": "fixture-request-001"}}
+
+
+def expanded_zoning(unit_system="metric") -> dict:
+    length, area = ("m", "sqm") if unit_system == "metric" else ("ft", "sqft")
+    height, setback, capacity = (10, 3, 500) if unit_system == "metric" else (32.8084, 9.84252, 5381.955)
+    payload = zoning_resource()
+    payload["data"].update(buildings=[{
+        "id": "synthetic-building-1",
+        "zoning": {"districts": [{"code": "EX-R", "description": "Synthetic district"}]},
+        "standards": {"max_height": {"state": "available", "value": height, "units": length}},
+        "setbacks": {"primary_frontage": {"state": "available", "value": [setback], "units": length}, "rear": {"state": "not_available", "value": None, "units": length}},
+        "development_capacity": {"max_building_area": {"state": "available", "value": capacity, "units": area, "source_path": "development_capacity.max_building_area"}},
+    }, {"id": "synthetic-building-2", "zoning": {"districts": [{"code": "EX-M", "description": "Synthetic second district"}]}, "standards": {"max_height": {"state": "not_available", "value": None, "units": length}}}], uses=[{"id": "synthetic-use-1", "name": "Example residential use", "permission": "allowed"}], uses_has_more=False)
+    payload["meta"].update(resource_state="available", response_profile="expanded", unit_system=unit_system, source_unit_system="imperial")
+    return payload
+
+
+def expanded_detail() -> dict:
+    zoning = expanded_zoning("metric")
+    data = zoning["data"]
+    data.pop("uses_has_more")
+    data["lot"] = {"area": {"state": "available", "value": 700, "units": "sqm"}}
+    return {"data": data, "meta": {"request_id": "fixture-request-001", "included_groups": ["lot", "buildings", "zoning", "uses", "setbacks", "standards", "development_capacity"], "selected_fields": [], "response_profile": "expanded", "unit_system": "metric", "source_unit_system": "imperial"}}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -59,11 +91,11 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/v2/me":
             self._json(200, {"data": {"principal_type": "api_key", "organization_id": "org_fixture", "capabilities": ["standard_parcel_access", "parcel_search", "zoning_query"]}, "meta": {"request_id": "fixture-request-001"}})
         elif path == "/v2/market-catalog":
-            self._json(200, {"data": [{"id": "market_example", "name": "Example State", "availability": "available"}], "meta": {"next_cursor": None, "request_id": "fixture-request-001"}})
+            self._json(200, market_catalog())
         elif path == "/v2/markets":
             self._json(200, {"data": [{"id": "market_example", "name": "Example State"}], "meta": {"next_cursor": None, "request_id": "fixture-request-001"}})
         elif path == "/v2/markets/market_example/places":
-            self._json(200, {"data": [{"id": "place_example_county", "name": "Example County", "place_type": "county", "market_id": "market_example"}], "meta": {"next_cursor": None, "request_id": "fixture-request-001"}})
+            self._json(200, market_places())
         elif path == "/v2/parcels/search-fields":
             self._json(200, {"data": [
                 {"name": "parcel.id", "filterable": True, "selectable": True, "availability": "enabled"},
@@ -71,6 +103,21 @@ class Handler(BaseHTTPRequestHandler):
                 {"name": "parcel.lot_area", "filterable": True, "selectable": True, "sortable": True, "units": ["sqft", "acre"], "availability": "market_dependent"},
                 {"name": "development.max_buildable_area", "filterable": True, "selectable": True, "availability": "enabled" if getattr(self.server, "capacity_available", False) else "not_yet_proven", "caller_available": getattr(self.server, "capacity_available", False), "required_capability": "capacity_fields"}
             ], "meta": {"request_id": "fixture-request-001"}})
+        elif path == "/v2/parcels/parcel_example_001/abutting":
+            query = parse_qs(urlparse(self.path).query)
+            if query.get("place_id") != ["place_example_county"] or query.get("unit_system") != ["metric"]:
+                self._json(422, {"status": "ERROR", "messages": ["abutting fixture requires canonical county and metric units"]})
+            else:
+                payload = json.loads((Path(__file__).resolve().parents[1] / "examples/abutting-parcels/response.json").read_text())
+                payload["data"]["identity"]["id"] = "parcel_example_001"
+                payload["meta"]["unit_system"] = "metric"
+                self._json(200, payload)
+        elif path == "/v2/parcels/parcel_example_001":
+            query = parse_qs(urlparse(self.path).query)
+            if query.get("place_id") != ["place_example_county"] or query.get("unit_system") != ["metric"] or query.get("response_profile") != ["expanded"] or query.get("include") != ["lot", "buildings", "zoning", "uses", "setbacks", "standards", "development_capacity"]:
+                self._json(422, {"status": "ERROR", "messages": ["expanded fixture requires exact repeated inclusion parameters, profile, and units"]})
+            else:
+                self._json(200, expanded_detail())
         elif path == "/v2/parcels/parcel_example_001/zoning":
             if parse_qs(urlparse(self.path).query).get("place_id") != ["place_example_county"]:
                 self._json(404, {"status": "ERROR", "messages": ["parcel not found in requested fixture county"]})
@@ -94,6 +141,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(422, {"status": "ERROR", "messages": ["provide one locator"]})
             elif body.get("place_id") not in (None, "place_example_county"):
                 self._json(404, {"status": "ERROR", "messages": ["parcel not found in requested fixture county"]})
+            elif body.get("response_profile") == "expanded":
+                self._json(200, expanded_zoning(body.get("unit_system", "imperial")))
             else:
                 self._json(200, zoning_resource())
         elif path == "/v2/parcels/simple-search":
